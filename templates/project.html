@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Laptop Price Predictor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #5c148b;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #229753;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #250c80;
+            display: inline-block;
+            padding: 10px 20px;
+            border: 2px solid #73237a00;
+            /* wine color border */
+            border-radius: 10px;
+            background-color: #1d856e;
+            /* optional: soft background */
+            margin: 0 auto;
+        }
+
+
+        label {
+            display: block;
+            margin: 15px 0 5px;
+            font-weight: bold;
+        }
+
+        select,
+        input,
+        button {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #702058;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: rgb(43, 22, 121);
+            font-weight: bold;
+            margin-top: 20px;
+            cursor: pointer;
+            border: none;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .result {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.3em;
+            color: #2d3748;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div style="text-align: center;">
+            <h2>Predict Laptop Price</h2>
+        </div>
+
+        <form method="POST" action="/project">
+
+            <label>Processor Generation:</label>
+            <select name="processor_gnrtn" required>
+                <option>windows</option>
+                <option>mac</option>
+                <option>dos</option>
+            </select>
+
+            <label>Processor Brand:</label>
+            <select name="processor_brand" required>
+                <option>Intel</option>
+                <option>AMD</option>
+            </select>
+
+            <label>Processor Name:</label>
+            <select name="processor_name" required>
+                <option>Intel Core i3</option>
+                <option>Intel Core i5</option>
+                <option>Intel Core i7</option>
+                <option>Intel Core i9</option>
+                <option>AMD Ryzen 3</option>
+                <option>AMD Ryzen 5</option>
+                <option>AMD Ryzen 7</option>
+                <option>AMD Ryzen 9</option>
+            </select>
+
+            <label>RAM Type:</label>
+            <select name="ram_type" required>
+                <option value="4">4</option>
+                <option value="8">8</option>
+            </select>
+
+            <label>RAM Size (GB):</label>
+            <select name="ram_gb" required>
+                <option value="4">4</option>
+                <option value="8">8</option>
+                <option value="16">16</option>
+                <option value="32">32</option>
+            </select>
+
+            <label>HDD:</label>
+            <select name="hdd" required>
+                <option>0 GB</option>
+                <option>256 GB</option>
+                <option>512</option>
+            </select>
+
+            <label>SSD:</label>
+            <select name="ssd" required>
+                <option>No SSD</option>
+                <option>128GB</option>
+                <option>256GB</option>
+                <option>512GB</option>
+                <option>1TB</option>
+                <option>2TB</option>
+            </select>
+
+            <label>OS Bit:</label>
+            <select name="os_bit" required>
+                <option>32-bit</option>
+                <option>64-bit</option>
+            </select>
+
+            <label>Operating System:</label>
+            <select name="os" required>
+                <option>Windows</option>
+                <option>DOS</option>
+                <option>macOS</option>
+                <option>Linux</option>
+            </select>
+
+            <label>Weight:</label>
+            <select name="weight" required>
+                <option>0 GB</option>
+                <option>2 GB</option>
+                <option>4 GB</option>
+                <option>6 GB</option>
+                <option>8 GB</option>
+            </select>
+
+            <label>Graphics Card:</label>
+            <select name="graphic_card_gb" required>
+                <option>No</option>
+                <option>2GB</option>
+                <option>4GB</option>
+                <option>6GB</option>
+                <option>8GB</option>
+            </select>
+
+            <label>Touchscreen:</label>
+            <select name="Touchscreen" required>
+                <option>No</option>
+                <option>Yes</option>
+            </select>
+
+            <label>MS Office:</label>
+            <select name="msoffice" required>
+                <option>Yes</option>
+                <option>No</option>
+            </select>
+
+            <label>Number of Ratings:</label>
+            <select name="Number of Ratings" required>
+                <option>2 stars</option>
+                <option>3 stars</option>
+                <option>4 stars</option>
+            </select>
+
+            <label>Number of Review Brand:</label>
+            <select name="Number_of_Reviewbrand" required>
+                <option>3</option>
+                <option>65</option>
+                <option>31</option>
+            </select>
+
+            <label>Rating:</label>
+            <select name="rating" required>
+                <option>34649</option>
+                <option>38999</option>
+            </select>
+
+            <button type="submit">Predict Price</button>
+        </form>
+
+
+        <div class="Prediction">
+            <h3>Predicted Price of laptop: ₹{{ prediction }}</h3>
+        </div>
+        <footer>
+            <!-- <p>&copy;2024 Bike Price Prediction</p> -->
+        </footer>
+</body>
+
+</html>
